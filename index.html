@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kombinae</title>
+    <title>Creative Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -588,7 +588,7 @@
         </div>
 
         <!-- Item 8: Anime Props -->
-        <div class="card" data-category="props" style="cursor: none;" onclick="openAlbumDrawer('Anime Props', 'Projects that brought me here.', 'anime', 9)">
+        <div class="card" data-category="props" style="cursor: none;" onclick="openAlbumDrawer('Anime Props', 'Projects that brought me here.', 'anime', 10)">
             <div class="card-image-wrapper">
                 <img src="./images/anime-01.jpg" alt="Project Banner">
             </div>
@@ -683,35 +683,48 @@
     <section id="contact-section" class="content-section hidden">
         <div class="contact-layout">
             
-            <!-- Left Side: Intake Form Terminal -->
-            <div class="contact-form-container">
-              <form action="mailto:kombinae.business@gmail.com" method="POST" enctype="text/plain">
-    <div class="form-group">
-        <label for="form-name">Name</label>
-        <input type="text" name="name" id="form-name" class="form-input" placeholder="Enter your name" required autocomplete="off">
-    </div>
-    <div class="form-group">
-        <label for="form-email">Email</label>
-        <input type="email" name="email" id="form-email" class="form-input" placeholder="your-email@example.com" required autocomplete="off">
-    </div>
-    <div class="form-group">
-        <label for="form-category">What are you contacting me about?</label>
-        <select name="subject" id="form-category" class="form-input" required>
-            <option value="" disabled selected hidden>Select an option...</option>
-            <option value="Photography">Photography</option>
-            <option value="Videography">Videography</option>
-            <option value="Props">Props & 3D Builds</option>
-            <option value="Other">Other</option>
-        </select>
-    </div>
-    <div class="form-group">
-        <label for="form-message">Project details/message</label>
-        <textarea name="message" id="form-message" class="form-input" rows="5" placeholder="Describe the scope, timeline, or details of your build or shoot..." required></textarea>
-    </div>
-    <button type="submit" class="submit-form-btn">
-        <i data-lucide="send" style="width:14px; height:14px;"></i> Transmit Briefing
-    </button>
-</form>
+         <!-- Left Side: Intake Form Terminal -->
+<div class="contact-form-container">
+    <form id="contact-form">
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="from_name" class="form-input" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="user_email" class="form-input" placeholder="your-email@example.com" required>
+        </div>
+        <div class="form-group">
+            <label>What are you contacting me about?</label>
+            <select name="contact_topic" class="form-input" required>
+                <option value="" disabled selected>Select an option...</option>
+                <option value="Photography">Photography</option>
+                <option value="Videography">Videography</option>
+                <option value="Props & 3D Builds">Props & 3D Builds</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Message</label>
+            <textarea name="message" class="form-input" rows="5" placeholder="Describe the scope, timeline, or details..." required></textarea>
+        </div>
+        <button type="submit" class="submit-form-btn">Transmit Briefing</button>
+    </form>
+</div>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="text/javascript">
+  (function(){ emailjs.init("DQOkoOkpe11gGr3SE"); })();
+  
+  document.getElementById('contact-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    emailjs.sendForm('service_gvgrwjo', 'template_kfw8gkc', this)
+      .then(function() {
+        alert('Briefing transmitted successfully!');
+      }, function(error) {
+        alert('Failed to transmit: ' + JSON.stringify(error));
+      });
+  });
+</script>
             </div>
 
             <!-- Right Side: Direct Networks Sidebar -->
@@ -1056,27 +1069,5 @@
         });
     }
 </script>
-    <form id="contact-form">
-    <!-- Name Field -->
-    <input type="text" name="from_name" placeholder="Enter your name" required>
-
-    <!-- Email Field -->
-    <input type="email" name="user_email" placeholder="your-email@example.com" required>
-
-    <!-- Topic Dropdown -->
-    <select name="contact_topic" required>
-        <option value="" disabled selected>Select an option...</option>
-        <option value="Photography">Photography</option>
-        <option value="Videography">Videography</option>
-        <option value="Props & 3D Builds">Props & 3D Builds</option>
-        <option value="Other">Other</option>
-    </select>
-
-    <!-- Message Field -->
-    <textarea name="message" placeholder="Describe the scope, timeline, or details of your build or shoot..." required></textarea>
-
-    <!-- Transmit Button -->
-    <button type="submit" class="channel-action-btn">Transmit Briefing</button>
-</form>
 </body>
 </html>
