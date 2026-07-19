@@ -1056,5 +1056,27 @@
         });
     }
 </script>
+    <form id="contact-form">
+    <!-- Name Field -->
+    <input type="text" name="from_name" placeholder="Enter your name" required>
+
+    <!-- Email Field -->
+    <input type="email" name="user_email" placeholder="your-email@example.com" required>
+
+    <!-- Topic Dropdown -->
+    <select name="contact_topic" required>
+        <option value="" disabled selected>Select an option...</option>
+        <option value="Photography">Photography</option>
+        <option value="Videography">Videography</option>
+        <option value="Props & 3D Builds">Props & 3D Builds</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <!-- Message Field -->
+    <textarea name="message" placeholder="Describe the scope, timeline, or details of your build or shoot..." required></textarea>
+
+    <!-- Transmit Button -->
+    <button type="submit" class="channel-action-btn">Transmit Briefing</button>
+</form>
 </body>
 </html>
