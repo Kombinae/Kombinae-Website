@@ -569,8 +569,8 @@
             </div>
         </div>
 
-        <!-- Item 3: Videography -->
-        <div class="card" data-category="video" style="cursor: none;" onclick="openAlbumDrawer('Helloween Toronto concert', 'mini doc about Kai Hensen with some cool BTS shots', 'helloween', 20)">
+      <!-- Item 3: Videography -->
+        <div class="card" data-category="video" style="cursor: none;" onclick="openAlbumDrawer('Helloween Toronto concert', 'mini doc about Kai Hensen with some cool BTS shots', 'helloween', 20, 'https://www.youtube.com/watch?v=C3nE__rNhlY')">
             <div class="card-image-wrapper">
                 <img src="./images/helloween-01.jpg" alt="Project Banner">
             </div>
@@ -944,7 +944,7 @@
         }
 
         // --- NESTED DRAWER SUB-GALLERY GENERATION ENGINE ---
-        function openAlbumDrawer(title, subtitle, prefix, imageCount = 15, videoUrl = null) {
+      function openAlbumDrawer(title, subtitle, prefix, imageCount = 15, videoUrl = null) {
             document.getElementById('portfolio-section').classList.add('hidden');
             document.getElementById('portfolio-section').classList.remove('view-active');
             
@@ -961,6 +961,7 @@
             } else {
                 subtitleTarget.innerHTML = `<span>${subtitle}</span>`;
             }
+            // ... rest of function
             
             const gridContainer = document.getElementById('drawer-gallery-grid-target');
             gridContainer.innerHTML = ""; 
