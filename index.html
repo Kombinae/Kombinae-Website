@@ -394,7 +394,7 @@
             .contact-layout { grid-template-columns: 1fr; gap: 32px; }
         }
 
-        @media (max-width: 768px) {
+     @media (max-width: 768px) {
             h1 { font-size: 2.8rem; }
             header { grid-template-columns: 1fr; gap: 24px; }
             .header-profile-center { grid-column: 1; margin: 0 auto; }
@@ -402,14 +402,64 @@
             .header-right-block { align-items: center; text-align: center; }
             .splash-frame { width: 300px; height: 140px; }
             .about-layout { grid-template-columns: 1fr; gap: 24px; }
-            .filter-container { justify-content: center; }
+            
+            /* Keep grid clean and vertical so cards don't clip text or break animations */
+            .portfolio-grid { 
+                grid-template-columns: 1fr; 
+                gap: 24px; 
+            }
+            .card { 
+                opacity: 1 !important; 
+                transform: none !important; 
+            }
+
+            /* --- REPLACE YOUR OLD .filter-container AND .tabs WITH THESE: --- */
+            .filter-container { 
+                justify-content: flex-start; 
+                overflow-x: auto; 
+                width: 100%;
+                padding: 0 16px;
+                scrollbar-width: none;
+            }
+            .filter-container::-webkit-scrollbar { display: none; }
+
+            .tabs { 
+                display: flex; 
+                overflow-x: auto; 
+                width: max-content; 
+                white-space: nowrap; 
+                scrollbar-width: none; 
+                gap: 4px;
+            }
+            .tabs::-webkit-scrollbar { display: none; }
+            .tab-btn { flex-shrink: 0; }
+            /* ------------------------------------------------------------- */
+
             .stats-counter { width: 100%; text-align: center; margin-top: 8px; }
-            .contact-tab { bottom: 16px; right: 16px; }
+            .contact-tab { display: none; }
+            
             .custom-cursor-dot, .custom-cursor-circle { display: none; }
             body { cursor: auto; }
             .ambient-glow-1, .ambient-glow-2, body::before { display: none; } 
             .form-input { cursor: auto; }
             .submit-form-btn { cursor: auto; }
+
+            /* Sticky Mobile Bottom Nav Bar */
+            .mobile-sticky-nav {
+                position: fixed; bottom: 0; left: 0; width: 100%;
+                background: rgba(2, 4, 10, 0.95);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-top: 1px solid var(--border-color);
+                display: flex; justify-content: space-around;
+                padding: 12px 0; z-index: 30000;
+            }
+            .mobile-sticky-nav button {
+                background: transparent; border: none; color: var(--text-secondary);
+                font-family: var(--font-mono); font-size: 0.7rem;
+                display: flex; flex-direction: column; align-items: center; gap: 4px;
+                cursor: pointer;
+            }
         }
     </style>
 </head>
@@ -439,16 +489,18 @@
 
     <div class="grid-bg"></div>
 
-    <header>
+  <header>
         <div class="header-left-block">
-            <div class="brand" id="easter-egg-brand" onclick="switchView('workshop')" style="background: linear-gradient(to right, #ffffff, var(--light-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 900;">CREATIVE LAB // O1</div>
+            <div class="brand" id="easter-egg-brand" onclick="switchView('workshop')" style="background: linear-gradient(to right, #ffffff, var(--light-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 900; cursor:pointer;">CREATIVE LAB // O1</div>
         </div>
         
-        <div class="header-profile-center" id="profile-avatar-btn" onclick="switchView('about')">
-<img src="./images/me.jpg" alt="About Me Portrait">       </div>
+        <!-- REPLACE YOUR PROFILE BLOCK HERE -->
+        <div class="header-profile-center" id="profile-avatar-btn" onclick="switchView('about')" style="cursor:pointer;">
+            <img src="./images/me.jpg" alt="Creator Portrait" onerror="this.style.display='none';">
+        </div>
         
         <div class="header-right-block">
-            <div class="status" id="commission-status-btn" onclick="switchView('contact')">
+            <div class="status" id="commission-status-btn" onclick="switchView('contact')" style="cursor:pointer;">
                 <div class="status-dot"></div>
                 <span>AVAILABLE FOR COMMISSIONS</span>
             </div>
@@ -1071,3 +1123,4 @@
 </script>
 </body>
 </html>
+
